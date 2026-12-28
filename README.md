@@ -101,7 +101,8 @@ diameter and a bed of roughly 21 cm, so pass the per-run values.
 bash scripts/check.sh
 ```
 
-One command, about five minutes. It compiles every source file, runs 33 unit
+One command. It took 34 s on Linux CI and 4 m 55 s on a Windows machine, on
+the same commit and with identical results, so budget by platform. It compiles every source file, runs 33 unit
 tests over the statistics, the unit conversions, the performance metrics and
 the model registry, re-verifies the numeric claims in the sensitivity
 write-up against its workbook, and runs both numerical verifiers for the

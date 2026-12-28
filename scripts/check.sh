@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Every check this repository has, in ascending cost order. Runs on Linux CI
-# and on Windows under Git Bash. Takes about five minutes, most of it in the
-# two numerical verifiers.
+# and on Windows under Git Bash. Measured at 34 s on Linux CI and 4 m 55 s on
+# a Windows machine, same commit, identical results; most of the local time is
+# in the two numerical verifiers.
 #
 #   bash scripts/check.sh
 #

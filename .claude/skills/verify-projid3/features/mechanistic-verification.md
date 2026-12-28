@@ -69,8 +69,10 @@ All three exit 0.
   scaffold carries two temperatures, `T_g` and `T_s`; the derivation uses a
   pseudo-homogeneous single-temperature balance. `AGENTS.md` flags this as an
   open reconciliation. Neither verifier resolves it.
-- **These are slow.** 179 s for the three together, which is most of the five
-  minutes `scripts/check.sh` takes. Run the unit tests alone during a tight
-  loop and the full check before pushing.
+- **These are slow locally but not on CI.** 179 s for the three together on
+  this Windows machine, against 34 s for the whole check on `ubuntu-latest`,
+  same commit, gate numbers bit-identical. Suspect the local SciPy or BLAS
+  build rather than the scripts. Run the unit tests alone during a tight loop
+  and the full check before pushing.
 - **`pde_mol.py` is a scaffold and is not runnable.** It is excluded from the
   verifiers on purpose. Only the compile step touches it.

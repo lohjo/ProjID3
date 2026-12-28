@@ -27,10 +27,11 @@ Keep the repository as the distribution channel. Readers clone it or browse
 the figures on github.com. Cost zero, nothing to operate, nothing to break.
 
 The one piece of ongoing spend is CI. One `ubuntu-latest` job per push and per
-pull request: roughly one minute to install the requirements with the pip
-cache warm, plus the five minutes `scripts/check.sh` measured on this machine.
-Call it six to seven minutes a run. GitHub's Actions minute allowance and its
-treatment of public repositories were **not read this session**, so check
+pull request, measured at **1 m 18 s** end to end on the first run of this
+workflow: 31 s to install the requirements on a cold pip cache and 34 s for
+`scripts/check.sh`, the rest checkout and Python setup. GitHub's Actions
+minute allowance and its treatment of public repositories were **not read this
+session**, so check
 https://docs.github.com/billing before relying on a number. The `concurrency`
 block in `.github/workflows/ci.yml` already cancels superseded runs on the
 same branch, which is the main avoidable waste.
@@ -175,13 +176,14 @@ one fit and the step timings inside `scripts/check.sh`.
   `multiprocessing.Pool` and compare wall clock on the same run, then diff the
   results CSV byte for byte to prove determinism survived. If it does not, the
   parallel version is worthless here, because reproducibility is the point.
-- **CI is dominated by the three verifiers.** `scripts/check.sh` measured
-  4 m 55 s end to end. Timed standalone, `psi_quadrature_proof_checks.py` took
-  75 s, `mechanistic_verify.py` 69 s and `psi_quadrature_verify.py` 35 s,
-  against 7 s for the sensitivity check and under a second for the 33 unit
-  tests. Those standalone figures sum to about three minutes, so roughly two
-  minutes is unaccounted for and worth measuring inside the script before
-  anyone optimises the wrong thing. To confirm where inside them: profile
-  with `cProfile` and look at the `solve_ivp` call counts. Reducing a grid
-  resolution would be faster and would also weaken the gate, so measure the
-  error bound alongside the time before changing anything.
+- **The check is eight times slower on this Windows machine than on CI, and
+  that is the finding.** `scripts/check.sh` measured 4 m 55 s here against
+  34 s on `ubuntu-latest`, on the same commit, with the gate numbers
+  bit-identical across both (gate A 0.1679 %, gate B 0.020 %). So the
+  verifiers are not inherently slow and there is nothing to optimise in them;
+  something about SciPy or its BLAS in this local environment is. To confirm:
+  run `python -c "import numpy; numpy.show_config()"` on both and compare the
+  BLAS backend, then time one `solve_ivp` call on each. Fix the environment
+  before touching the code. Reducing a grid resolution would be faster and
+  would also weaken the gate, so measure the error bound alongside the time
+  before changing anything.
