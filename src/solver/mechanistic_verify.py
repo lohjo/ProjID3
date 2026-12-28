@@ -47,7 +47,8 @@ from breakthrough_fit.axes_origin import snap_origin
 
 trapz = getattr(np, "trapezoid", None) or np.trapz  # numpy 2.x rename
 
-FIGDIR = os.path.join("src", "img", "generated", "mechanistic")
+FIGDIR = os.environ.get(
+    "PROJID3_FIGDIR", os.path.join("src", "img", "generated", "mechanistic"))
 R_GAS = 8.314
 
 # ----------------------------------------------------------------------------- utilities

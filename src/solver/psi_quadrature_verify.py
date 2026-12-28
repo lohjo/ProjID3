@@ -83,7 +83,8 @@ from mechanistic_verify import (  # noqa: E402  (shared source of truth, task 1)
     crossing as crossing_time)
 from breakthrough_fit.axes_origin import snap_origin  # noqa: E402
 
-FIGDIR = os.path.join("src", "img", "generated", "psi_quadrature")
+FIGDIR = os.environ.get(
+    "PROJID3_FIGDIR", os.path.join("src", "img", "generated", "psi_quadrature"))
 
 # Core: single-component psi-quadrature in MM's concentration basis
 
