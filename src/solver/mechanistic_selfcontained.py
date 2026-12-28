@@ -39,9 +39,7 @@ OUT_DIR = Path(__file__).parents[1] / "img" / "generated" / "mechanistic_selfcon
 
 R_GAS = 8.314  # J mol-1 K-1
 
-# ---------------------------------------------------------------------------
 # 1. Constants & run metadata (measurements block; audited 2026-05-31 values)
-# ---------------------------------------------------------------------------
 D_COL = 8.2e-3                      # m, column i.d. (measured)
 A_COL = np.pi * (D_COL / 2) ** 2    # m2 bed cross-section
 M_SORB = 8.00e-3                    # kg sorbent (measured, ~8.00 g)
@@ -98,9 +96,7 @@ def ppm_to_molm3(ppm):
     return ppm * 1e-6 * P_TOT / (R_GAS * T_AMB)
 
 
-# ---------------------------------------------------------------------------
 # 2. CSV parser (formats: Time,,,C / Time,,C / Time,C ; last col = ppm)
-# ---------------------------------------------------------------------------
 def parse_run(name):
     path = DATA_DIR / f"{name}.csv"
     times, conc = [], []
@@ -144,10 +140,8 @@ def parse_run(name):
     }
 
 
-# ---------------------------------------------------------------------------
 # 3. Isotherm closures (isothermal pressure basis; Toth eq. A.3)
 #    q*(p) = n_s * b p / (1+(b p)^t)^(1/t),  p in kPa, b in kPa^-1
-# ---------------------------------------------------------------------------
 def p_kpa(c, T=T_AMB):
     return c * R_GAS * T / 1e3
 
@@ -169,9 +163,7 @@ def toth_bP_T(bP0, T):
     return bP0 * np.exp(DH0 / (R_GAS * T_AMB) * (T_AMB / T - 1.0))
 
 
-# ---------------------------------------------------------------------------
 # 4. Solver core — FV scheme (b), Danckwerts flux inlet (Part E)
-# ---------------------------------------------------------------------------
 def rhs_iso(t, y, N, dz, u, DL, k, alpha_b, cf, qstar, variable_u):
     c, q = y[:N], y[N:]
     dq = k * (qstar(c) - q)
@@ -244,9 +236,7 @@ def mass_drift(sol, u, alpha_b, cf, dz, N):
     return abs((M[-1] - M[0]) - (inflow - outflow)) / (u * cf * sol.t[-1])
 
 
-# ---------------------------------------------------------------------------
 # 5. Verification stages
-# ---------------------------------------------------------------------------
 def stage_v1():
     """Gate-A analogue: k=0 ADE vs Ogata–Banks (D.5)."""
     print("\n=== V1: no-adsorption ADE vs Ogata–Banks erfc (Gate A analogue) ===")
@@ -489,9 +479,7 @@ def stage_v4(iso):
     print("  PASS: qualitative non-isothermal structure (early BT, thermal excursion)")
 
 
-# ---------------------------------------------------------------------------
 # 6. Global fit to the five measured runs
-# ---------------------------------------------------------------------------
 def run_conditions(name):
     flow, L = RUNS[name]
     u = superficial_u(flow)
@@ -729,7 +717,6 @@ def stage_fit():
     return best
 
 
-# ---------------------------------------------------------------------------
 def main(argv):
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     stages = [a.lower() for a in argv] or ["v1", "fit", "v2", "v3", "v4"]

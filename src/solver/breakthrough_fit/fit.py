@@ -54,9 +54,6 @@ class ModelFitter:
         self.registry = registry
         self.extra_kwargs = extra_kwargs or {}
 
-    # ------------------------------------------------------------------ #
-    # Driver
-    # ------------------------------------------------------------------ #
     def fit_all(
         self,
         df: pd.DataFrame,
@@ -78,9 +75,6 @@ class ModelFitter:
         rank_aicc(results)
         return results
 
-    # ------------------------------------------------------------------ #
-    # Single-model fit
-    # ------------------------------------------------------------------ #
     def fit_one(
         self,
         model: BreakthroughModel,
@@ -181,9 +175,6 @@ class ModelFitter:
             extras={"early_only": model.early_only, "kwargs": kwargs},
         )
 
-    # ------------------------------------------------------------------ #
-    # Helpers
-    # ------------------------------------------------------------------ #
     @staticmethod
     def _minimize(f, t, y, x0, lo, hi):
         """L-BFGS-B fallback for implicit / NaN-prone models."""
@@ -258,9 +249,7 @@ class ModelFitter:
         )
 
 
-# ---------------------------------------------------------------------------
 # Convenience F-test grid
-# ---------------------------------------------------------------------------
 NESTED_PAIRS: tuple[tuple[str, str], ...] = (
     ("M01", "M02"),   # logistic vs Clark (adds n)
     ("M01", "M04"),   # logistic vs dose-response asymmetry

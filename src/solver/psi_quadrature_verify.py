@@ -85,9 +85,7 @@ from breakthrough_fit.axes_origin import snap_origin  # noqa: E402
 
 FIGDIR = os.path.join("src", "img", "generated", "psi_quadrature")
 
-# ============================================================================
 # Core: single-component psi-quadrature in MM's concentration basis
-# ============================================================================
 
 
 def _recover_backward(g, a, dz):
@@ -231,9 +229,7 @@ def psi_quadrature(bed: Bed, iso, N: int, t_eval,
                 t_st=t_st, u_f=u_f, Da=Da, Lam=Lam, qf=qf)
 
 
-# ============================================================================
 # r1 — Danilov Fig. 1 reproduction (Table 2 binary Sips system)
-# ============================================================================
 
 # ---- Table 2 of danilov2019.txt (lines 2280-2380), reproduced verbatim -------
 TABLE2 = {
@@ -437,9 +433,7 @@ def run_fig1(fig=True, competition=False):
                 dT_peak_corr=float(T_corr.max() - T0), u=u, rho_mol=rho_mol)
 
 
-# ============================================================================
 # r2 — three-way isothermal Langmuir comparison + Gate-B check + wall clock
-# ============================================================================
 
 
 def d8_exact_wave(iso: Langmuir, cf, v_rh, k):
@@ -542,9 +536,7 @@ def run_langmuir(fig=True):
                 Da=r["Da"], t_st=t_st, bcf=iso.b * p.cf)
 
 
-# ============================================================================
 # r3 — non-isothermal Toth demo vs MM V5
-# ============================================================================
 
 
 def run_noniso(fig=True):
@@ -618,9 +610,6 @@ def run_noniso(fig=True):
                 rms_out_f=float(np.sqrt(np.mean((x_psf - x_mm) ** 2))))
 
 
-# ============================================================================
-# driver
-# ============================================================================
 
 
 def main():

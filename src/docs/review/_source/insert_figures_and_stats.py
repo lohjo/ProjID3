@@ -60,9 +60,7 @@ W = D.W
 NSDECL = f'xmlns:w="{W}"'
 
 
-# =========================================================================== #
 # Image preparation
-# =========================================================================== #
 def prepare_image(src: Path, max_w_px: int) -> Path:
     """Downscale a committed PNG into the build cache. Never touches the source."""
     src = Path(src)
@@ -94,9 +92,7 @@ def picture_size(path: Path) -> tuple[float, float]:
     return width, height
 
 
-# =========================================================================== #
 # Paragraph / table emission
-# =========================================================================== #
 class Builder:
     """Walks forward from an anchor, emitting paragraphs, images and tables."""
 
@@ -222,9 +218,7 @@ def build_table_xml(rows: list[list[str]], font_pt: float, header_repeat: bool):
     return parse_xml("".join(parts))
 
 
-# =========================================================================== #
 # Figure catalogue
-# =========================================================================== #
 SENS = IMG / "sensitivity"
 MECH = IMG / "mechanistic_selfcontained"
 PSI = IMG / "psi_quadrature"
@@ -370,9 +364,6 @@ FIG_94 = [
 ]
 
 
-# =========================================================================== #
-# Prose
-# =========================================================================== #
 SEC_64 = [
     ("Heading2", "6.4 Measured breakthrough curves"),
     ("Body",
@@ -673,9 +664,7 @@ B_SECTIONS = [
      "b4"),
 ]
 
-# --------------------------------------------------------------------------- #
 # §7 heading repairs: literal "?" characters left by an earlier renumber pass.
-# --------------------------------------------------------------------------- #
 HEADING_FIXES = [
     ("6.??? Determining the Optimal Operating Parameters",
      "7.2 Determining the Optimal Operating Parameters", "Heading2"),
@@ -766,9 +755,6 @@ LOF_TABLES = [
 ]
 
 
-# =========================================================================== #
-# Editing passes
-# =========================================================================== #
 def fix_headings(doc, log):
     for old, new, style in HEADING_FIXES:
         i, el = IES.find_body_paragraph(doc, old)
@@ -974,7 +960,6 @@ def update_list_of_figures(doc, log):
                f"entries added; 2 superseded entries removed")
 
 
-# =========================================================================== #
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--dry-run", action="store_true",
