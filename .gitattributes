@@ -1,0 +1,13 @@
+# Shell scripts must keep LF or Linux CI fails with "\r: command not found",
+# whatever core.autocrlf a contributor has set locally.
+*.sh text eol=lf
+
+# Binary, so git never tries to merge or diff them as text.
+*.png binary
+*.pdf binary
+*.docx binary
+*.pptx binary
+*.xlsx binary
+*.xlsm binary
+*.pkl binary
+*.cas binary
