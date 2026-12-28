@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Every check this repository has, in ascending cost order. Runs on Linux CI
-# and on Windows under Git Bash. Takes about four minutes, most of it in the
+# and on Windows under Git Bash. Takes about five minutes, most of it in the
 # two numerical verifiers.
 #
 #   bash scripts/check.sh
@@ -39,7 +39,7 @@ run() {
     local name="$1" fix="$2"; shift 2
     printf '\n=== %s\n' "$name"
     if "$@"; then
-        printf '--- %s: ok\n' "$name"
+        printf 'ok: %s\n' "$name"
     else
         printf '!!! %s FAILED. %s\n' "$name" "$fix"
         failed=1
@@ -62,7 +62,7 @@ run "psi-quadrature proofs" \
     "A closed-form claim in src/docs/psi-quadrature-consistency-proof.md no longer holds numerically. The failing bound is printed above." \
     "$PY" src/solver/psi_quadrature_proof_checks.py
 
-run "mechanistic model gates A/B/C" \
+run "mechanistic model gates A and B" \
     "A validation gate in src/docs/mechanistic-model.md regressed: gate A is L2 error < 1%, gate B is Rankine-Hugoniot front speed within 10%. The measured values are printed above." \
     env PROJID3_FIGDIR="$FIGTMP/mechanistic" "$PY" src/solver/mechanistic_verify.py
 
