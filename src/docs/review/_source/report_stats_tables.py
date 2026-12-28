@@ -37,9 +37,7 @@ sys.path.insert(0, str(REPO / "src" / "solver"))
 from breakthrough_fit.fit import NESTED_PAIRS  # noqa: E402
 from breakthrough_fit.stats import f_test  # noqa: E402
 
-# --------------------------------------------------------------------------- #
 # The measured basis: 21 real runs, two campaigns, never pooled.
-# --------------------------------------------------------------------------- #
 RUNS_OLD = ["run 3", "run 4", "run 5", "run 6", "run 8"]
 
 RUNS_GRID = [
@@ -80,9 +78,6 @@ FLOW_CONFLICT = {
 TRUNCATED = {"2026-07-29-conc5-flow0.05"}  # never reaches C/C0 = 0.95
 
 
-# --------------------------------------------------------------------------- #
-# Loading
-# --------------------------------------------------------------------------- #
 _CACHE: dict[str, pd.DataFrame] = {}
 
 
@@ -114,9 +109,6 @@ def _anova(sheet: str) -> pd.DataFrame:
     return pd.read_excel(ANOVA_XLSX, sheet_name=sheet)
 
 
-# --------------------------------------------------------------------------- #
-# Formatting
-# --------------------------------------------------------------------------- #
 def g(v, digits=4) -> str:
     """Compact fixed/scientific rendering that never loses a significant digit."""
     if v is None or (isinstance(v, float) and not math.isfinite(v)):
@@ -152,9 +144,7 @@ def run_label(run_id: str) -> str:
     return SHORT[run_id] + flag_suffix(run_id)
 
 
-# --------------------------------------------------------------------------- #
 # Body tables
-# --------------------------------------------------------------------------- #
 def tbl_fit_quality(runs: list[str]) -> list[list[str]]:
     """Best model by AICc against the M01 logistic baseline, one row per run."""
     head = ["Run", "n", "Best model (AICc)", "p", "R²", "Adj R²", "RMSE",
@@ -243,9 +233,7 @@ def tbl_ftest(runs: list[str], pairs=(("M01", "M23"),)) -> list[list[str]]:
     return rows
 
 
-# --------------------------------------------------------------------------- #
 # Sensitivity / ANOVA tables (straight out of the generated workbook)
-# --------------------------------------------------------------------------- #
 def _sheet_rows(sheet: str, cols: list[str], headers: list[str],
                 digits: int = 4) -> list[list[str]]:
     df = _anova(sheet)
@@ -311,9 +299,7 @@ def tbl_model_screen() -> list[list[str]]:
     )
 
 
-# --------------------------------------------------------------------------- #
 # Appendix B
-# --------------------------------------------------------------------------- #
 B1_HEAD = ["Run", "Code", "Model", "Conv.", "n", "p", "RSS", "R²", "Adj R²",
            "RMSE", "χ²_red", "AICc", "ΔAICc", "AAD"]
 

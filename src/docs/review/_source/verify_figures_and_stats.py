@@ -49,7 +49,6 @@ def check(ok: bool, msg: str) -> None:
     print(("  PASS  " if ok else "  FAIL  ") + msg)
 
 
-# --------------------------------------------------------------------------- #
 def check_package(path: Path) -> None:
     print("\n[1] package integrity")
     z = zipfile.ZipFile(path)
@@ -107,7 +106,6 @@ def check_package(path: Path) -> None:
                         f"(compared by decoded pixels; missing: {lost})")
 
 
-# --------------------------------------------------------------------------- #
 def check_figures(doc) -> None:
     print("\n[2] figure captions")
     kids = D.body_children(doc)
@@ -184,7 +182,6 @@ def check_tables(doc) -> None:
     check(len(doc.tables) == 37, f"table count is 37 (got {len(doc.tables)})")
 
 
-# --------------------------------------------------------------------------- #
 def _grid(tbl) -> list[list[str]]:
     out = []
     for row in tbl.rows:

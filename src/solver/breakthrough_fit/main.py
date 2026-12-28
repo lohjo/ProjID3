@@ -47,9 +47,6 @@ from .parse import DataParser
 from .plots import plot_P1, plot_P2, plot_P3, plot_P4, plot_P5, plot_P6, plot_P7
 
 
-# ---------------------------------------------------------------------------
-# CLI
-# ---------------------------------------------------------------------------
 def _build_argparser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(description="Fit breakthrough models to CO2 data.")
     ap.add_argument("--data", required=True,
@@ -102,9 +99,7 @@ def _print_versions() -> None:
     print(f"mpl       {matplotlib.__version__}")
 
 
-# ---------------------------------------------------------------------------
 # Per-run pipeline
-# ---------------------------------------------------------------------------
 def run_one(args, path: Path, parser: DataParser, fitter: ModelFitter) -> None:
     run = parser.parse(path, c0_override=args.c0)
     df = run.df
@@ -214,9 +209,6 @@ def run_one(args, path: Path, parser: DataParser, fitter: ModelFitter) -> None:
     plot_P7(run.run_id, df, results, out_dir=out_dir)
 
 
-# ---------------------------------------------------------------------------
-# CSV export
-# ---------------------------------------------------------------------------
 def _write_csv(path: Path, run, results, perf) -> None:
     rows: list[dict] = []
     for code, r in results.items():
@@ -257,9 +249,6 @@ def _write_csv(path: Path, run, results, perf) -> None:
     pd.DataFrame(rows).to_csv(path, index=False)
 
 
-# ---------------------------------------------------------------------------
-# Entry point
-# ---------------------------------------------------------------------------
 def main(argv=None) -> int:
     args = _build_argparser().parse_args(argv)
     _print_versions()

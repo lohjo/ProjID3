@@ -25,9 +25,7 @@ from scipy.optimize import brentq
 from scipy.special import erf
 
 
-# ---------------------------------------------------------------------------
 # Numeric helpers
-# ---------------------------------------------------------------------------
 _EPS = 1e-300
 _LOG_CLIP = 700.0  # ``exp`` overflow guard for double-precision floats.
 
@@ -47,9 +45,7 @@ def _safe_pow(a: np.ndarray | float, b: float) -> np.ndarray | float:
     return out
 
 
-# ---------------------------------------------------------------------------
 # Group I — Logistic family (Yoon–Nelson / Bohart–Adams / Thomas)
-# ---------------------------------------------------------------------------
 def model_M01(t: np.ndarray, k_YN: float, tau: float) -> np.ndarray:
     """Yoon–Nelson / unified logistic.
 
@@ -58,9 +54,7 @@ def model_M01(t: np.ndarray, k_YN: float, tau: float) -> np.ndarray:
     return _sigmoid(k_YN * (tau - t))
 
 
-# ---------------------------------------------------------------------------
 # Group II — Clark
-# ---------------------------------------------------------------------------
 def model_M02(t: np.ndarray, r: float, A: float, n: float) -> np.ndarray:
     """Clark model with generalised-Freundlich isotherm exponent ``n``."""
     expo = np.clip(-r * t, -_LOG_CLIP, _LOG_CLIP)
@@ -85,9 +79,7 @@ def model_M03(
     return _safe_pow(inner, 1.0 / (n - 1.0))
 
 
-# ---------------------------------------------------------------------------
 # Group III — Modified Dose–Response (Yan et al.)
-# ---------------------------------------------------------------------------
 def model_M04(t: np.ndarray, a: float, t50: float) -> np.ndarray:
     """Modified dose–response form parameterised on the half-time ``t50``."""
     t = np.maximum(t, _EPS)
@@ -95,9 +87,7 @@ def model_M04(t: np.ndarray, a: float, t50: float) -> np.ndarray:
     return 1.0 - 1.0 / (1.0 + ratio)
 
 
-# ---------------------------------------------------------------------------
 # Group IV — Wolborska (linearised, only fitted on C/C0 ≤ 0.15)
-# ---------------------------------------------------------------------------
 def model_M05(t: np.ndarray, slope: float, intercept: float) -> np.ndarray:
     """Wolborska in linearised form.
 
@@ -110,9 +100,7 @@ def model_M05(t: np.ndarray, slope: float, intercept: float) -> np.ndarray:
     return np.exp(val)
 
 
-# ---------------------------------------------------------------------------
 # Group V — Gudermannian / Error-Function / Tanh / Log-Normal
-# ---------------------------------------------------------------------------
 def model_M06(t: np.ndarray, k: float, tau: float) -> np.ndarray:
     arg = k * (t - tau)
     return 0.5 * (1.0 + (2.0 / np.pi) * np.arctan(np.sinh(arg)))
@@ -151,9 +139,7 @@ def model_M11(
     return 0.5 * (1.0 + erf(arg))
 
 
-# ---------------------------------------------------------------------------
 # Group VI — Gompertz family
-# ---------------------------------------------------------------------------
 def model_M12(t: np.ndarray, alpha_G: float, beta_G: float) -> np.ndarray:
     inner = np.clip(alpha_G - beta_G * t, -_LOG_CLIP, _LOG_CLIP)
     return np.exp(-np.exp(inner))
@@ -165,9 +151,7 @@ def model_M13(t: np.ndarray, alpha_G: float, beta_G: float) -> np.ndarray:
     return np.exp(-np.exp(inner))
 
 
-# ---------------------------------------------------------------------------
 # Group VII — Weibull & Avrami
-# ---------------------------------------------------------------------------
 def model_M14(t: np.ndarray, tau: float, k: float) -> np.ndarray:
     t = np.maximum(t, 0.0)
     val = np.clip(_safe_pow(t / tau, k), 0.0, _LOG_CLIP)
@@ -188,9 +172,7 @@ def model_M15(t: np.ndarray, k: float, n: float) -> np.ndarray:
     return 1.0 - np.exp(-val)
 
 
-# ---------------------------------------------------------------------------
 # Group VIII — Klinkenberg / Dima
-# ---------------------------------------------------------------------------
 def model_M16(
     t: np.ndarray,
     K_fa: float,
@@ -226,9 +208,7 @@ def model_M17(
     return 0.5 * (1.0 + erf(arg))
 
 
-# ---------------------------------------------------------------------------
 # Group IX — Chern–Chien (implicit, isotherm-embedded)
-# ---------------------------------------------------------------------------
 def _chern_chien_langmuir_t_of_x(
     x: float, K_fa: float, K_L: float, q0: float, t12: float,
     eps: float = 0.37, rho_b: float = 700.0, C0: float = 1.0,
@@ -315,9 +295,7 @@ def model_M19(
     return out
 
 
-# ---------------------------------------------------------------------------
 # Group X — Log-modified logistic variants
-# ---------------------------------------------------------------------------
 def model_M20(
     t: np.ndarray, k_BA: float, log_a0_over_C0: float
 ) -> np.ndarray:
@@ -342,9 +320,7 @@ def model_M21(
     return _sigmoid(arg)
 
 
-# ---------------------------------------------------------------------------
 # Group XI — n-Order Bohart–Adams (Hu 2021)
-# ---------------------------------------------------------------------------
 def model_M22(
     t: np.ndarray,
     k_n: float,
@@ -373,9 +349,7 @@ def model_M22(
     return np.clip(_safe_pow(bracket, -1.0 / n), 0.0, 1.0)
 
 
-# ---------------------------------------------------------------------------
 # Group XII — Fractal-like Yoon–Nelson
-# ---------------------------------------------------------------------------
 def model_M23(
     t: np.ndarray, k_YN0: float, tau: float, h: float
 ) -> np.ndarray:
@@ -387,9 +361,7 @@ def model_M23(
     return _sigmoid(arg)
 
 
-# ---------------------------------------------------------------------------
 # Group XIII — Parallel sigmoidal (Blagojev et al.)
-# ---------------------------------------------------------------------------
 def model_M24(
     t: np.ndarray,
     p: float,
@@ -405,9 +377,7 @@ def model_M24(
     return p * comp1 + (1.0 - p) * comp2
 
 
-# ---------------------------------------------------------------------------
 # Registry
-# ---------------------------------------------------------------------------
 @dataclass
 class BreakthroughModel:
     """Static descriptor for one breakthrough model."""
@@ -455,9 +425,7 @@ def _t_at(t: np.ndarray, y: np.ndarray, level: float) -> float:
     return float(t[int(np.argmax(mask))])
 
 
-# ---------------------------------------------------------------------------
 # Initial-guess strategies (each maps (t, y) → tuple of guesses).
-# ---------------------------------------------------------------------------
 def _init_M01(t, y):
     t50 = _t50_estimate(t, y)
     t05 = _t_at(t, y, 0.05)

@@ -20,9 +20,7 @@ from typing import Sequence
 import numpy as np
 
 
-# ---------------------------------------------------------------------------
 # Mesh + assembly (kept lightweight; not actually time-stepping in P5)
-# ---------------------------------------------------------------------------
 @dataclass
 class FEMesh:
     n_nodes: int
@@ -36,9 +34,7 @@ def build_mesh(L: float, n_nodes: int = 100) -> FEMesh:
     return FEMesh(n_nodes=n_nodes, L=L, x=x, dx=float(x[1] - x[0]))
 
 
-# ---------------------------------------------------------------------------
 # Travelling-wave evaluation
-# ---------------------------------------------------------------------------
 def travelling_wave(
     x: np.ndarray,
     t: float,

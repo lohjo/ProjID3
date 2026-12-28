@@ -64,9 +64,6 @@ MASS_MARKERS = {2: "o", 4: "s", 6: "^"}
 MASS_COLORS = {2: "#1f77b4", 4: "#d62728", 6: "#2ca02c"}
 
 
-# --------------------------------------------------------------------------- #
-# Helpers
-# --------------------------------------------------------------------------- #
 def parse_params(param_str: str) -> dict[str, float]:
     out: dict[str, float] = {}
     if not isinstance(param_str, str):
@@ -125,9 +122,7 @@ def classify(run_id: str) -> tuple[str, float | None, float | None]:
     return "diagnostic", None, None
 
 
-# --------------------------------------------------------------------------- #
 # Load everything
-# --------------------------------------------------------------------------- #
 def load_runs() -> list[dict]:
     parser = DataParser()
     rows: list[dict] = []
@@ -213,9 +208,6 @@ def load_runs() -> list[dict]:
     return rows
 
 
-# --------------------------------------------------------------------------- #
-# Figures
-# --------------------------------------------------------------------------- #
 def fig9_param_trends(rows: list[dict]) -> None:
     clean = [r for r in rows if r["kind"] == "clean"]
     fig, axes = plt.subplots(1, 3, figsize=(15, 4.6))
@@ -405,9 +397,7 @@ def fig12_degenerate(rows: list[dict]) -> None:
     print(f"[fig] wrote {path}")
 
 
-# --------------------------------------------------------------------------- #
 # Summary table
-# --------------------------------------------------------------------------- #
 def print_summary(rows: list[dict]) -> None:
     cols = [
         "run_id",

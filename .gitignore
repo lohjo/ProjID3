@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+*.egg-info/
+
+# Figure backups written by src/solver/backup_figs.py. Git history is the
+# backup; these folders are duplicates of committed PNGs.
+backup-20*/
+
+# Caches written by the solver and the report tooling
+_sa_cache.pkl
+_figcache/
+.ipynb_checkpoints/
+
+# LaTeX build output (the .tex and the .pdf are committed, the rest is not)
+*.aux
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+*.toc
+*.bbl
+*.blg
+src/docs/biweekly-journals/latex/**/*.log
+src/docs/biweekly-journals/latex/**/*.out
+
+# Word lock files
+~$*
+
+# OS and editor
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/

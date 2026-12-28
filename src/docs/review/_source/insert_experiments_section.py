@@ -47,10 +47,8 @@ PASSPORT_MD = REPO / "src/docs/experiments_passport.md"
 
 TABLE_STYLE = "Table Grid1"
 
-# --------------------------------------------------------------------------- #
 # Renumbering maps. Order matters: highest first, so a rename never lands on a
 # number that has not been vacated yet.
-# --------------------------------------------------------------------------- #
 H1_RENUMBER = [
     ("10 References", "11 References"),
     ("9 Conclusions", "10 Conclusions"),
@@ -174,9 +172,7 @@ CAPTIONS = {
 }
 
 
-# --------------------------------------------------------------------------- #
 # Passport tables
-# --------------------------------------------------------------------------- #
 def load_passport_tables() -> dict[int, list[list[str]]]:
     """Parse the three Markdown tables out of experiments_passport.md."""
     if not PASSPORT_MD.exists():
@@ -201,9 +197,7 @@ def load_passport_tables() -> dict[int, list[list[str]]]:
     return tables
 
 
-# --------------------------------------------------------------------------- #
 # Paragraph / table construction
-# --------------------------------------------------------------------------- #
 def set_style(p_el, style: str) -> None:
     """Set a paragraph's style, creating <w:pPr>/<w:pStyle> if absent."""
     pPr = p_el.find("w:pPr", D.NS)
@@ -256,9 +250,6 @@ def build_table(doc, rows: list[list[str]], font_pt: float):
     return tbl
 
 
-# --------------------------------------------------------------------------- #
-# Section text
-# --------------------------------------------------------------------------- #
 INTRO = [
     ("Body",
      "This section records the experiments as they were actually run. Section 4 "
@@ -368,7 +359,6 @@ SEC_54 = [
 ]
 
 
-# --------------------------------------------------------------------------- #
 def para_style(el) -> str:
     pStyle = el.find("w:pPr/w:pStyle", D.NS)
     return pStyle.get(qn("w:val"), "") if pStyle is not None else ""

@@ -50,7 +50,6 @@ RESULTS = REPO / "src" / "solver" / "breakthrough_out"
 DATA = REPO / "src" / "solver" / "data" / "new runs"
 OUT = REPO / "src" / "img" / "generated" / "may_prompt"
 
-# --------------------------------------------------------------------------- #
 # Per-run metadata for runs 3/4/5/6/8.
 #
 # This used to mirror a RUN_META dict in new_runs_pipeline.py. That dict was
@@ -62,7 +61,6 @@ OUT = REPO / "src" / "img" / "generated" / "may_prompt"
 #
 # Q_lpm: authoritative inlet flow from the adsorption pressure-drop table.
 # conc_pct: nominal CO2 level (5 ≈ 4.7%, 10 ≈ 9.5-10.2%, 15 ≈ 15.1%).
-# --------------------------------------------------------------------------- #
 RUN_META: dict[str, dict] = {
     "run 3": dict(Q_lpm=0.15, m_g=8.0076, L_bed_cm=21.0, conc_pct=5),
     "run 4": dict(Q_lpm=0.05, m_g=8.0000, L_bed_cm=21.3, conc_pct=10),
@@ -73,11 +71,9 @@ RUN_META: dict[str, dict] = {
 
 RUNS = [(run_id, m["conc_pct"], m["Q_lpm"]) for run_id, m in RUN_META.items()]
 
-# --------------------------------------------------------------------------- #
 # Column geometry (fixed) — from engineered prompt EC equations.
 # ρ_p = 800 kg/m³ is a nominal PEI-SiO2 value used for EC-2 only; it is an
 # open input and v_int below should not be treated as physical until confirmed.
-# --------------------------------------------------------------------------- #
 D_COL_M = 0.0085         # column inner diameter [m] (8.5 mm)
 A_C = np.pi * (D_COL_M / 2.0) ** 2   # cross-sectional area [m^2]
 RHO_P = 800.0            # assumed pellet density [kg/m^3] (EC-2; open input)
@@ -106,9 +102,6 @@ FAMILY_COLOR = {"logistic": "#1f77b4", "asymmetric": "#d62728",
                 "Weibull": "#2ca02c", "Klinkenberg": "#9467bd"}
 
 
-# --------------------------------------------------------------------------- #
-# Helpers
-# --------------------------------------------------------------------------- #
 def parse_params(blob: str) -> dict[str, float]:
     out: dict[str, float] = {}
     if not isinstance(blob, str):
@@ -167,9 +160,7 @@ def fmt(x, p="0.4g"):
     return f"{x:{p}}"
 
 
-# --------------------------------------------------------------------------- #
 # Load: stored results + raw curves
-# --------------------------------------------------------------------------- #
 def load() -> list[dict]:
     parser = DataParser()
     out = []
@@ -202,9 +193,7 @@ def load() -> list[dict]:
     return out
 
 
-# --------------------------------------------------------------------------- #
 # Table 1 — derived physical parameters (EC-1 to EC-6, per-run geometry)
-# --------------------------------------------------------------------------- #
 def table1(rows) -> str:
     lines = [
         "### Table 1 — Derived physical parameters (5 real runs, EC-1 to EC-6)",
@@ -253,9 +242,7 @@ def table1(rows) -> str:
     return "\n".join(lines)
 
 
-# --------------------------------------------------------------------------- #
 # Table 2 — per-model fit statistics for the 9 prompt models
-# --------------------------------------------------------------------------- #
 def table2(rows) -> str:
     lines = [
         "### Table 2 — Model fit statistics (9 prompt models × 5 runs)",
@@ -293,9 +280,7 @@ def table2(rows) -> str:
     return "\n".join(lines)
 
 
-# --------------------------------------------------------------------------- #
 # Table 3 — ranking by mean adjusted R^2
-# --------------------------------------------------------------------------- #
 def table3(rows) -> str:
     agg = {}
     for code, label in PROMPT_MODELS:
@@ -335,9 +320,7 @@ def table3(rows) -> str:
     return "\n".join(lines)
 
 
-# --------------------------------------------------------------------------- #
 # Table 4 — nested F-test: M01 (BA/logistic) vs M23 (fractal-BA)
-# --------------------------------------------------------------------------- #
 def table4(rows) -> str:
     lines = [
         "### Table 4 — Nested F-test: BA/logistic (M01) ⊂ fractal-BA (M23)",
@@ -375,9 +358,7 @@ def table4(rows) -> str:
     return "\n".join(lines)
 
 
-# --------------------------------------------------------------------------- #
 # Fig P1 — all experimental curves overlaid
-# --------------------------------------------------------------------------- #
 def fig_p1(rows) -> None:
     # Color by CO2 level; linestyle by flow rate
     conc_color = {5: "#1f77b4", 10: "#d62728", 15: "#2ca02c"}
@@ -413,9 +394,7 @@ def fig_p1(rows) -> None:
     print(f"[fig] {OUT / 'Plot1_overlay.png'}")
 
 
-# --------------------------------------------------------------------------- #
 # Fig P8 — predicted vs observed parity, coloured by model family
-# --------------------------------------------------------------------------- #
 def fig_p8(rows) -> None:
     fig, ax = plt.subplots(figsize=(6.2, 6.2))
     seen = set()
@@ -454,7 +433,6 @@ def fig_p8(rows) -> None:
     print(f"[fig] {OUT / 'Plot8_parity.png'}")
 
 
-# --------------------------------------------------------------------------- #
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     rows = load()
