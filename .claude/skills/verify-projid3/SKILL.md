@@ -40,7 +40,7 @@ bash scripts/check.sh
 
 Expect exit 0 and `all checks passed`. Measured at 34 s on Linux CI and
 4 m 55 s on a Windows machine, same commit, identical results. The six steps
-are: compile, 33 unit tests, sensitivity write-up numbers, psi-quadrature
+are: compile, 41 unit tests, sensitivity write-up numbers, psi-quadrature
 proofs, mechanistic gates A and B, psi-quadrature against the mechanistic
 model.
 
@@ -107,14 +107,18 @@ moved and why.
 
 ## Evidence
 
-Save to `C:\Users\User\Projects\_oss-readiness\reports\ProjID3-evidence\`:
+Save to a directory outside the working tree, so the run leaves no churn
+behind. `evidence/` at the repository root works and is gitignored; so does
+any scratch directory your reviewer agreed on.
 
-- `check-final.txt` — full stdout of `bash scripts/check.sh`, including the
+Capture these five:
+
+- `check-final.txt`: full stdout of `bash scripts/check.sh`, including the
   exit code.
-- `drive-<date>.txt` — full stdout of the Drive fit.
-- `results_<run>.csv` — the fitted table the Drive step wrote.
-- `P1_<run>.png` — the overlay figure, as proof that plotting ran headless.
-- `git-status-after.txt` — output of `git status --short`, to show the run
+- `drive-<date>.txt`: full stdout of the Drive fit.
+- `results_<run>.csv`: the fitted table the Drive step wrote.
+- `P1_<run>.png`: the overlay figure, as proof that plotting ran headless.
+- `git-status-after.txt`: output of `git status --short`, to show the run
   left the tree clean.
 
 Quote exact numbers from stdout. A statement that the fit "looks right" is not

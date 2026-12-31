@@ -56,7 +56,7 @@ To check the registry without fitting anything:
 python -m unittest discover -s ../../tests
 ```
 
-33 tests, under a tenth of a second.
+41 tests, under a fifth of a second.
 
 ## Gotchas
 

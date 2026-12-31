@@ -10,6 +10,9 @@ env/
 # backup; these folders are duplicates of committed PNGs.
 backup-20*/
 
+# Verification evidence, written by .claude/skills/verify-projid3
+evidence/
+
 # Caches written by the solver and the report tooling
 _sa_cache.pkl
 _figcache/
