@@ -109,12 +109,12 @@ moved and why.
 
 Save to `C:\Users\User\Projects\_oss-readiness\reports\ProjID3-evidence\`:
 
-- `check-final.txt` — full stdout of `bash scripts/check.sh`, including the
+- `check-final.txt`: full stdout of `bash scripts/check.sh`, including the
   exit code.
-- `drive-<date>.txt` — full stdout of the Drive fit.
-- `results_<run>.csv` — the fitted table the Drive step wrote.
-- `P1_<run>.png` — the overlay figure, as proof that plotting ran headless.
-- `git-status-after.txt` — output of `git status --short`, to show the run
+- `drive-<date>.txt`: full stdout of the Drive fit.
+- `results_<run>.csv`: the fitted table the Drive step wrote.
+- `P1_<run>.png`: the overlay figure, as proof that plotting ran headless.
+- `git-status-after.txt`: output of `git status --short`, to show the run
   left the tree clean.
 
 Quote exact numbers from stdout. A statement that the fit "looks right" is not

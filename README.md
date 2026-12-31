@@ -1,4 +1,4 @@
-# ProjID3 — CO₂ adsorption breakthrough in packed-bed columns
+# ProjID3: CO₂ adsorption breakthrough in packed-bed columns
 
 Fits measured CO₂ breakthrough curves from a packed-bed adsorption column
 against 24 closed-form models, ranks them by corrected AIC, and derives the
@@ -24,18 +24,18 @@ actually prefers rather than assuming one.
 
 ## What is here
 
-- `src/solver/breakthrough_fit/` — the fitter. `models.py` holds the 24-model
+- `src/solver/breakthrough_fit/`: the fitter. `models.py` holds the 24-model
   registry with bounds and initial-guess strategies, `fit.py` runs curve_fit
   with an L-BFGS-B fallback over 10 starts at a fixed seed, `stats.py` scores
   them, `performance.py` derives the column metrics, `plots.py` draws P1 to P7.
-- `src/solver/data/new runs/` and `src/solver/data/newest runs/` — the 21
+- `src/solver/data/new runs/` and `src/solver/data/newest runs/`: the 21
   measured bench runs. These are the only real data in the repository.
-- `src/solver/` — the mechanistic model and its verifiers
+- `src/solver/`: the mechanistic model and its verifiers
   (`mechanistic_verify.py`, `psi_quadrature_verify.py`).
-- `src/docs/` — the derivation, the proofs and the results write-ups.
+- `src/docs/`: the derivation, the proofs and the results write-ups.
   `mechanistic-model.md` is the source of truth for the model maths and
   `experimental-results.md` for the measured basis.
-- `src/img/generated/` — figures, written headless at 300 dpi.
+- `src/img/generated/`: figures, written headless at 300 dpi.
 
 The `*ml_*g.csv` and `May-*.csv` files under `src/solver/data/` are synthetic
 validation placeholders, not measured data. Two files in `newest runs/` are raw
