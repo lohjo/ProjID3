@@ -42,14 +42,14 @@ If the project wants a browsable results site rather than a repository, the
 generated figures are already static files, so this fits a free static host
 with room to spare.
 
-Sizing, measured on this head: 565 tracked PNGs, largest 3.26 MB. A results
+Sizing, measured on this head: 565 tracked PNGs, largest 3.26 MiB. A results
 site would publish a subset of those, chiefly `src/img/generated/report/` and
 `src/img/generated/sensitivity/`.
 
 **Cloudflare Pages** fits with margin. Its limits are 20,000 files, 25 MiB per
 asset and 500 builds per month
 (https://developers.cloudflare.com/pages/platform/limits/). 565 files against
-20,000, and 3.26 MB against 25 MiB, so neither binds.
+20,000, and 3.26 MiB against 25 MiB, so neither binds.
 
 Steps:
 
@@ -130,7 +130,7 @@ whoever writes the service, not a diff.
   request is in flight, which suits bursty manual use.
 - **A slim image.** `python:3.13-slim` with a multi-stage build and a
   `.dockerignore` that excludes `src/img/`, `src/docs/`, `breakthrough_out/`
-  and `tests/`. Those are most of the 422 MB this repository tracks and none
+  and `tests/`. Those are most of the 422 MiB this repository tracks and none
   of it is needed at runtime. Only `src/solver/breakthrough_fit/` and the
   four runtime dependencies are.
 - **An Artifact Registry cleanup policy.** The always-free Artifact Registry
@@ -153,7 +153,7 @@ config. Most do not apply, and saying so is more useful than inventing work:
 | Cache headers | Nothing serves HTTP. |
 | Lazy imports | `main.py` already guards `tabulate` and `tqdm` behind try/except with working fallbacks. The four heavy imports are all on the hot path. |
 | Remove unused dependencies | `requirements.txt` carries `jupyter`, `ipykernel` and `nbformat` for one notebook, and `python-docx`, `pillow` and `openpyxl` for the report tooling. None is needed by the fitter, so a CI-only requirements file would cut install time. **Not done:** `requirements.txt` has uncommitted operator edits and splitting it would conflict on their next pull. Left as an operator action. |
-| Shrink the repository | Done, in the first commit of this branch. 519.2 MB in 1,051 tracked files down to 422.3 MB in 845, by untracking 95 MB of figure backups that git history already holds, plus caches and build output. |
+| Shrink the repository | Done, in the first commit of this branch. 519.1 MiB in 1,051 tracked files down to 422.2 MiB in 846, by untracking 95 MiB of figure backups that git history already holds, plus caches and build output. |
 
 ## Speed, and how to confirm each claim
 
