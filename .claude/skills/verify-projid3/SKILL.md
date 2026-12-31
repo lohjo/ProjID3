@@ -107,7 +107,11 @@ moved and why.
 
 ## Evidence
 
-Save to `C:\Users\User\Projects\_oss-readiness\reports\ProjID3-evidence\`:
+Save to a directory outside the working tree, so the run leaves no churn
+behind. `evidence/` at the repository root works and is gitignored; so does
+any scratch directory your reviewer agreed on.
+
+Capture these five:
 
 - `check-final.txt`: full stdout of `bash scripts/check.sh`, including the
   exit code.
