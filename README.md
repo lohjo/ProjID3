@@ -102,9 +102,10 @@ bash scripts/check.sh
 ```
 
 One command. It took 34 s on Linux CI and 4 m 55 s on a Windows machine, on
-the same commit and with identical results, so budget by platform. It compiles every source file, runs 33 unit
-tests over the statistics, the unit conversions, the performance metrics and
-the model registry, re-verifies the numeric claims in the sensitivity
+the same commit and with identical results, so budget by platform. It
+compiles every source file, runs 41 unit tests over the CSV parser, the
+statistics, the unit conversions, the performance metrics and the model
+registry, re-verifies the numeric claims in the sensitivity
 write-up against its workbook, and runs both numerical verifiers for the
 mechanistic model and the psi-quadrature limit. Each step prints what to fix
 when it fails. The same command runs in CI.

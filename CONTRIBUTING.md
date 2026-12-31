@@ -17,10 +17,10 @@ bash scripts/check.sh
 One command, about five minutes, and the same one CI runs. It must exit 0. If
 a step fails it prints what to fix.
 
-Add a test for any change to the statistics, the unit conversions, the
-performance metrics or the model registry. `tests/test_breakthrough_fit.py`
-uses the standard library's `unittest`, so there is no test framework to
-install. Assert what a caller can observe, not how the function is written.
+Add a test for any change to the CSV parser, the statistics, the unit
+conversions, the performance metrics or the model registry.
+`tests/test_breakthrough_fit.py` and `tests/test_parse.py` use the standard
+library's `unittest`, so there is no test framework to install. Assert what a caller can observe, not how the function is written.
 
 ## Rules a check cannot enforce
 
@@ -34,6 +34,7 @@ in a figure or a write-up. Read `AGENTS.md` before touching anything under
 |---|---|
 | Every source file parses | `scripts/check.sh`, compile step |
 | Statistics, conversions and metrics keep their behaviour | `tests/test_breakthrough_fit.py` |
+| Every CSV format still parses into a usable run | `tests/test_parse.py` |
 | `q_dyn` carries no stray factor of 1000 | `tests/test_breakthrough_fit.py::test_dynamic_capacity_has_no_stray_factor_of_1000` |
 | All 24 models evaluate in-bounds without raising | `tests/test_breakthrough_fit.py::test_every_model_evaluates_in_bounds_without_raising` |
 | Numbers in the sensitivity write-up match its workbook | `src/docs/verify_sensitivity_doc.py` |

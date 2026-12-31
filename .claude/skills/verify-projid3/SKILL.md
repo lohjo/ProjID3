@@ -40,7 +40,7 @@ bash scripts/check.sh
 
 Expect exit 0 and `all checks passed`. Measured at 34 s on Linux CI and
 4 m 55 s on a Windows machine, same commit, identical results. The six steps
-are: compile, 33 unit tests, sensitivity write-up numbers, psi-quadrature
+are: compile, 41 unit tests, sensitivity write-up numbers, psi-quadrature
 proofs, mechanistic gates A and B, psi-quadrature against the mechanistic
 model.
 
